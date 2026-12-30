@@ -46,10 +46,10 @@ Crea la base de datos en tu servidor MySQL primero, luego ejecuta:
 php artisan migrate --seed
 ```
 
-### 🔐 Credenciales por defecto (Admin)
-Una vez ejecutado el "seed", utiliza estos datos para tu primer inicio de sesión:
-*   **Usuario:** `admin@lsc.com`
-*   **Contraseña:** `secret123`
+### 🔐 Credenciales del administrador
+Al ejecutar el "seed" se crea el usuario admin (`ADMIN_EMAIL`, por defecto `admin@lsc.com`).
+*   **Contraseña:** la que pongas en `ADMIN_PASSWORD` en tu `.env`. Si la dejas vacía, se genera una al azar y se muestra **una sola vez** en la terminal.
+*   Cámbiala desde tu perfil al entrar por primera vez.
 
 ---
 
@@ -145,7 +145,7 @@ Tu panel de hosting seguramente tiene una opción llamada **Terminal** o **Acces
    ```bash
    php artisan migrate --force --seed
    ```
-   *(Esto creará el usuario admin con las credenciales por defecto: `admin@lsc.com` / `secret123`)*
+   *(Esto creará el usuario admin. La contraseña es la de `ADMIN_PASSWORD` o, si no la definiste, una generada al azar que aparece en la terminal.)*
 5. Crea el enlace simbólico para que las imágenes subidas sean visibles públicamente:
    ```bash
    php artisan storage:link
@@ -217,7 +217,7 @@ Como el repositorio es **público**, el proceso es extremadamente sencillo y no 
    php artisan migrate --force --seed
    php artisan storage:link
    ```
-   *(Nota: El `--force` sirve para que la terminal no se detenga preguntando si estás seguro. El `--seed` crea el usuario admin por defecto: `admin@lsc.com` / `secret123`)*
+   *(Nota: El `--force` sirve para que la terminal no se detenga preguntando si estás seguro. El `--seed` crea el usuario admin con la contraseña de `ADMIN_PASSWORD` o una generada al azar que aparece en la terminal.)*
 7. **Modo Turbo (Caché final):**
    ```bash
    php artisan optimize
